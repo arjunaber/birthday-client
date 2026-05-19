@@ -164,7 +164,7 @@ function BirthdayPage({ onNext }) {
       const col = i % cols;
       const row = Math.floor(i / cols);
       return {
-        src: `public/img/img${i + 1}.jpeg`,
+        src: `/img/img${i + 1}.jpeg`,
         id: i,
         rotate: (Math.random() - 0.5) * 16,
         // Posisi di tengah cell + sedikit random
@@ -399,10 +399,7 @@ function VideoPage() {
   const intervalRef = useRef(null);
 
   const totalDuration = 68; // detik
-  const imgs = Array.from(
-    { length: 10 },
-    (_, i) => `public/img/img${i + 1}.jpeg`,
-  );
+  const imgs = Array.from({ length: 10 }, (_, i) => `/img/img${i + 1}.jpeg`);
   // Setiap foto tampil 6.8 detik (68 / 10), tapi bisa acak urutannya
   const [shuffled] = useState(() => {
     const arr = [...imgs];
@@ -460,8 +457,8 @@ function VideoPage() {
         </div>
       ))}
 
-      {/* Audio — taruh lagu di public/video/song.mp3 */}
-      <audio ref={audioRef} src="public/video/song.mp3" />
+      {/* Audio — taruh lagu di /video/song.mp3 */}
+      <audio ref={audioRef} src="/video/song.mp3" />
 
       <div className="video-container">
         <div className="video-header">
